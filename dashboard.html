@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROLEX HOST PANEL</title><style>
+*{box-sizing:border-box}body{margin:0;background:#030704;color:#00ff66;font-family:monospace}
+header{padding:18px 5%;background:#08140d;border-bottom:1px solid #00ff6655;display:flex;justify-content:space-between;align-items:center}
+a{color:#69ff9e}main{max-width:760px;margin:28px auto;padding:0 16px}.card{background:#08140d;border:1px solid #00ff6655;border-radius:12px;padding:20px;margin-bottom:18px}
+h1{letter-spacing:3px;font-size:20px}h2{font-size:15px}p,.hint{color:#a1e8b8;font-size:13px}
+input,button{width:100%;padding:12px;margin-top:10px;border-radius:7px;font:inherit}
+input{background:#030704;border:1px solid #00ff6655;color:#fff}button{background:#00ff66;border:0;color:#031007;font-weight:bold}
+.item{padding:12px 0;border-bottom:1px dashed #00ff6644;overflow-wrap:anywhere}.flash{padding:10px;background:#102719;border-radius:7px;margin-bottom:12px;overflow-wrap:anywhere}
+</style></head><body><header><b>ROLEX HOST PANEL</b><a href="/logout">LOGOUT</a></header><main>
+<h1>WEBSITE HOSTING</h1><p>ZIP upload karo — ROLEX link automatically ban jayega.</p>
+{% with messages=get_flashed_messages() %}{% for m in messages %}<div class="flash">{{m}}</div>{% endfor %}{% endwith %}
+<section class="card"><h2>UPLOAD WEBSITE</h2><form method="post" enctype="multipart/form-data">
+<label>ROLEX link name (example: my-site)</label><input name="site_name" placeholder="my-site">
+<label>Website ZIP ya HTML file</label><input type="file" name="file" accept=".zip,.html,.htm" required>
+<button type="submit">UPLOAD & CREATE LINK</button></form><p class="hint">ZIP ke andar index.html hona zaroori hai. Maximum upload size 100 MB.</p></section>
+<section class="card"><h2>YOUR HOSTED WEBSITES</h2>
+{% if sites %}{% for site in sites %}<div class="item"><b>{{site}}</b><br><a target="_blank" href="{{root}}/site/{{site}}/">{{root}}/site/{{site}}/</a></div>{% endfor %}{% else %}<p>Abhi koi website upload nahi hui.</p>{% endif %}
+</section></main></body></html>
